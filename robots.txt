@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Replace with your deployed GitHub Pages URL once live:
+# Sitemap: https://<your-username>.github.io/<your-repo>/sitemap.xml
+Sitemap: ./sitemap.xml

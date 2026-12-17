@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-Hans" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>技术支持 — BenchTap NFC</title>
+  <meta name="description" content="BenchTap NFC 官方技术支持、iPhone NFC 兼容性指南、常见问题解答与邮件联系渠道。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BenchTap">
+  <meta property="og:title" content="Technical Support — BenchTap NFC">
+  <meta property="og:description" content="Official BenchTap NFC technical support, iPhone NFC compatibility guide, FAQ, and direct email contact.">
+  <meta property="og:image" content="./assets/app-icon-512.png">
+
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why isn't my iPhone detecting an NFC tag?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The iPhone NFC antenna sits at the top back edge near the rear camera. Hold the tag flat against the top edge for 1-2 seconds and remove thick metallic cases if needed."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I restore BenchTap Pro on a new iPhone?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sign in with the same Apple Account, open the BenchTap Pro paywall, and tap Restore Purchases to sync your active subscription or lifetime license."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-page="support">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html" data-keep-lang>
+        <img src="./assets/apple-touch-icon.png" alt="BenchTap App Icon" width="28" height="28">
+        <span>BenchTap</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="./index.html" data-keep-lang data-i18n="nav_features">功能特性</a>
+        <a href="./support.html" aria-current="page" data-keep-lang data-i18n="nav_support">技术支持</a>
+        <a href="./privacy.html" data-keep-lang data-i18n="nav_privacy">隐私政策</a>
+      </nav>
+
+      <div class="nav-controls">
+        <select id="langPicker" class="lang-select" aria-label="Language">
+          <option value="zh-Hans">简体中文</option>
+          <option value="zh-Hant">繁體中文</option>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="pt-BR">Português</option>
+          <option value="ar">العربية</option>
+        </select>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle color scheme">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <h1 data-i18n="sup_title">技术支持与帮助</h1>
+      <p data-i18n="sup_sub">遇到 NFC 读写、标签兼容性或 Pro 订阅问题？查看常见解答或直接发邮件联系我们。</p>
+    </section>
+
+    <div class="doc-wrap">
+      <section class="glass-card contact-card">
+        <div>
+          <h2 style="margin:0 0 6px;font-size:19px" data-i18n="sup_contact_h">官方邮件支持</h2>
+          <div class="contact-email">genweimi@gmail.com</div>
+          <p style="margin:6px 0 0;font-size:14px;color:var(--text-secondary)" data-i18n="sup_contact_d">通常在 1–2 个工作日内回复，邮件中附上 iOS 版本与标签型号可加快排查。</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:genweimi@gmail.com?subject=BenchTap%20NFC%20Support" data-i18n="sup_mail_btn">发送支持邮件</a>
+          <button class="btn btn-secondary" type="button" onclick="benchTapCopyEmail()" data-i18n="sup_copy_btn">复制邮箱</button>
+        </div>
+      </section>
+
+      <section class="glass-card doc-section">
+        <h2 data-i18n="sup_compat_h">设备与标签兼容性</h2>
+        <ul>
+          <li data-i18n="sup_compat_1">系统要求：iOS 18.0 或更高版本，支持 CoreNFC 的 iPhone（iPhone XS 及以上机型）。</li>
+          <li data-i18n="sup_compat_2">常见写入标签：NTAG213 / NTAG215 / NTAG216、MIFARE Ultralight 等标准 NDEF 可写标签。</li>
+          <li data-i18n="sup_compat_3">检测读取支持：支持识别常见 ISO 14443 / ISO 7816 / FeliCa 卡片基础信息（受硬件加密保护的门禁/支付扇区无法复制）。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 style="margin:8px 0 14px;font-size:20px;letter-spacing:-0.02em" data-i18n="sup_faq_h">常见问题（FAQ）</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary data-i18n="q1">为什么贴近标签时没有感应反应？</summary>
+            <p data-i18n="a1">iPhone 的 NFC 天线位于机身顶部背面（靠近后置摄像头与听筒上方）。请将标签贴近手机顶部中央停留 1–2 秒；厚重金属手机壳或磁吸配件可能屏蔽信号，建议取下后重试。</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="q2">为什么 iPhone 扫描 Wi-Fi NFC 标签后不能像 Android 那样后台静默连网？</summary>
+            <p data-i18n="a2">受 iOS 系统安全策略限制，iPhone 锁屏/桌面后台 NFC 扫描仅原生支持 URL 等协议，Wi-Fi 配置需通过 App 内读取或相机扫描二维码完成。BenchTap 已为所有 Wi-Fi 档案提供一键 3D 翻转二维码海报，兼顾 iOS 与 Android 访客。</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="q3">“设为永久只读”后还能恢复写入吗？</summary>
+            <p data-i18n="a3">不能。NFC 芯片的只读锁定位为硬件级一次性熔断操作，锁定后任何设备均无法再修改或擦除该标签内容，请在最终确认无误后再执行。</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="q4">更换新 iPhone 后如何恢复 BenchTap Pro？</summary>
+            <p data-i18n="a4">请使用原购买时的同一 Apple 账户登录 App Store，打开 BenchTap 付费墙页面点击底部「恢复购买」，系统会自动同步您的有效订阅或终身买断权益。</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="q5">如何取消自动续费订阅？</summary>
+            <p data-i18n="a5">打开 iOS「设置」→ 顶部「Apple 账户」→「订阅」→ 选择 BenchTap 即可随时取消。取消后在当前计费周期结束前仍可正常使用 Pro 功能。</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="q6">自定义 JSON 工坊有什么用途？</summary>
+            <p data-i18n="a6">开发者与物联网/自动化用户可在自定义 JSON 工坊中直接编写、校验并格式化结构化 JSON 载荷（支持智能家居、设备配置、API Webhook 等场景），实时计算字节占用并一键写入 NFC 标签。</p>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer_copy">© 2026 BenchTap. 保留所有权利。</span>
+      <div class="footer-links">
+        <a href="./index.html" data-keep-lang data-i18n="nav_features">功能特性</a>
+        <a href="./privacy.html" data-keep-lang data-i18n="nav_privacy">隐私政策</a>
+        <a href="mailto:genweimi@gmail.com">genweimi@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./i18n.js" defer></script>
+</body>
+</html>
