@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>iOS NFC Technical Guide (2026): Wi-Fi NFC on iPhone, NTAG213/215/216 Byte Benchmarks &amp; CoreNFC Limits</title>
+  <meta name="description" content="First-hand iOS CoreNFC technical reference: why iPhone cannot auto-join Wi-Fi NFC tags from the Lock Screen, real NDEF byte overhead benchmarks for NTAG213 vs NTAG215 vs NTAG216, and how to batch write &amp; inspect Hex memory dumps.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://mg1988.github.io/BenchTapNFC-website/ios-nfc-guide.html">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://mg1988.github.io/BenchTapNFC-website/llms.txt">
+  <meta name="apple-itunes-app" content="app-id=6848532486">
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BenchTap">
+  <meta property="og:url" content="https://mg1988.github.io/BenchTapNFC-website/ios-nfc-guide.html">
+  <meta property="og:title" content="iOS NFC Technical Guide (2026): Wi-Fi NFC, NTAG215 Byte Math &amp; CoreNFC Limits">
+  <meta property="og:description" content="Authoritative iOS CoreNFC guide covering Lock Screen Wi-Fi NFC behavior, NTAG213/215/216 usable byte budgets, and NTAG memory page structure (P00–P14).">
+  <meta property="og:image" content="https://mg1988.github.io/BenchTapNFC-website/assets/app-icon-512.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="iOS NFC Technical Guide (2026): Wi-Fi NFC &amp; NTAG215 Byte Benchmarks">
+  <meta name="twitter:description" content="Why iPhone won't auto-join Wi-Fi NFC from Lock Screen, NTAG213 vs NTAG215 vs NTAG216 byte budgets, and CoreNFC hardware limits.">
+  <meta name="twitter:image" content="https://mg1988.github.io/BenchTapNFC-website/assets/app-icon-512.png">
+
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://mg1988.github.io/BenchTapNFC-website/ios-nfc-guide.html#article",
+        "headline": "iOS NFC Technical Guide (2026): Wi-Fi NFC on iPhone, NTAG213/215/216 Byte Benchmarks & CoreNFC Limits",
+        "datePublished": "2026-12-23",
+        "dateModified": "2026-12-23",
+        "author": { "@type": "Organization", "name": "BenchTap Studio", "url": "https://mg1988.github.io/BenchTapNFC-website/" },
+        "publisher": { "@id": "https://mg1988.github.io/BenchTapNFC-website/#organization" },
+        "mainEntityOfPage": "https://mg1988.github.io/BenchTapNFC-website/ios-nfc-guide.html",
+        "inLanguage": "en",
+        "about": ["CoreNFC", "NTAG215", "Wi-Fi WSC NFC", "NDEF", "iPhone NFC"]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "BenchTap NFC", "item": "https://mg1988.github.io/BenchTapNFC-website/" },
+          { "@type": "ListItem", "position": 2, "name": "iOS NFC Technical Guide", "item": "https://mg1988.github.io/BenchTapNFC-website/ios-nfc-guide.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why doesn't iPhone automatically connect to Wi-Fi when scanning a Wi-Fi NFC tag from the Lock Screen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Apple's iOS background NFC tag reading only dispatches URI records (https://, tel:, mailto:) and App Clips from the Lock Screen; it ignores application/vnd.wfa.wsc (Wi-Fi Simple Configuration) records in background mode for security reasons. To join Wi-Fi on iOS, either scan the tag inside a CoreNFC app that invokes NEHotspotConfigurationManager (such as BenchTap NFC) or scan a Wi-Fi QR code with the iPhone Camera."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many bytes does a Wi-Fi WSC or vCard NDEF record take on an NTAG chip?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A typical WPA2 Wi-Fi WSC NDEF record (SSID + password + MIME type header application/vnd.wfa.wsc + TLV overhead) takes 80 to 110 bytes, fitting on NTAG213 (144 B) or NTAG215 (504 B). A standard vCard contact with name, phone, email, and organization takes 160 to 320 bytes, requiring NTAG215 (504 B) or NTAG216 (888 B)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can an iPhone clone encrypted MIFARE Classic access cards or hotel keycards?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Apple's CoreNFC framework does not expose proprietary MIFARE Classic Crypto1 authentication or UID-rewritable magic card commands. Any iOS app can read unencrypted NDEF/ISO 14443/ISO 7816 metadata, but hardware-encrypted access control and EMV payment sectors cannot be cloned on iPhone."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-page="guide">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/apple-touch-icon.png" alt="BenchTap App Icon" width="28" height="28">
+        <span>BenchTap</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="./en/">Overview</a>
+        <a href="./compare.html">Compare</a>
+        <a href="./ios-nfc-guide.html" aria-current="page">NFC Guide</a>
+        <a href="./support.html">Support</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+      <div class="nav-controls">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle color scheme">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <div class="section-kicker">CORENFC ENGINEERING REFERENCE · UPDATED 2026-12-23</div>
+      <h1>iOS NFC Technical Guide (2026)</h1>
+      <p>First-hand CoreNFC engineering benchmarks: why iPhone ignores Wi-Fi NFC tags on the Lock Screen, real NDEF byte budgets for NTAG213 vs NTAG215 vs NTAG216, and NTAG memory page anatomy.</p>
+    </section>
+
+    <div class="doc-wrap">
+      <section class="glass-card doc-section">
+        <h2>1. Why Doesn't iPhone Auto-Join Wi-Fi NFC Tags from the Lock Screen?</h2>
+        <p><strong>Direct Answer:</strong> Apple's iOS background NFC reader only triggers URI schemes (such as <code>https://</code>, <code>tel:</code>, <code>mailto:</code>) and App Clips when the screen is awake. It intentionally ignores <code>application/vnd.wfa.wsc</code> (Wi-Fi Simple Configuration) NDEF records in background mode to prevent silent network switching.</p>
+        <p><strong>The Cross-Platform Solution:</strong> Write standard WSC credentials to your NTAG215 sticker (so Android phones connect with a single background tap), and pair it with either (a) an in-app CoreNFC scan using <code>NEHotspotConfigurationManager</code> (supported natively by <strong>BenchTap NFC</strong>), or (b) a <strong>3D QR flip card</strong> so any iPhone guest can join immediately via the native Camera app.</p>
+      </section>
+
+      <section class="glass-card doc-section">
+        <h2>2. Real NDEF Payload Byte Budgets (NTAG213 vs NTAG215 vs NTAG216)</h2>
+        <p>Every NDEF record includes TNF/type header bytes plus TLV wrapper overhead (<code>0x03 &lt;len&gt; ... 0xFE</code>). Measured payload sizes from BenchTap NFC's live byte-budget engine:</p>
+        <div class="geo-table-wrap">
+          <table class="geo-table">
+            <thead>
+              <tr>
+                <th>Payload Type</th>
+                <th>Typical NDEF Size</th>
+                <th>NTAG213 (144 B)</th>
+                <th>NTAG215 (504 B)</th>
+                <th>NTAG216 (888 B)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Short HTTPS URL</strong> (<code>https://benchtap.app</code>)</td>
+                <td>25–45 bytes</td>
+                <td>Fits easily</td>
+                <td>Fits easily</td>
+                <td>Fits easily</td>
+              </tr>
+              <tr>
+                <td><strong>Wi-Fi WSC</strong> (<code>application/vnd.wfa.wsc</code>, WPA2)</td>
+                <td>80–110 bytes</td>
+                <td>Fits (tight for long SSIDs)</td>
+                <td>Recommended</td>
+                <td>Fits easily</td>
+              </tr>
+              <tr>
+                <td><strong>vCard 3.0 Business Card</strong> (Name, Phone, Email, Org)</td>
+                <td>160–320 bytes</td>
+                <td>Too small</td>
+                <td>Recommended</td>
+                <td>Fits easily</td>
+              </tr>
+              <tr>
+                <td><strong>Custom JSON Event / IoT Payload</strong> (UTF-8)</td>
+                <td>90–450 bytes</td>
+                <td>Simple objects only</td>
+                <td>Recommended</td>
+                <td>Best for rich JSON</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="glass-card doc-section">
+        <h2>3. NTAG215 Memory Page Layout (P00–P134)</h2>
+        <p>Each NTAG memory page holds <strong>4 bytes</strong>. Understanding the five hardware zones helps engineers diagnose locked or corrupted tags in BenchTap's Developer Debug Suite:</p>
+        <ul>
+          <li><strong>Pages P00–P02 (UID / Manufacturer &amp; Static Lock):</strong> 7-byte NXP UID, internal check bytes, and static lock bits (bytes 2–3 of P02).</li>
+          <li><strong>Page P03 (Capability Container / CC):</strong> Standard NDEF marker (e.g., <code>E1 10 3E 00</code> for NTAG215, signaling 504 bytes of NDEF user memory).</li>
+          <li><strong>Pages P04–P129 (User Memory):</strong> NDEF TLV container starting with <code>0x03</code>, payload bytes, and terminator <code>0xFE</code>.</li>
+          <li><strong>Pages P130–P134 (Dynamic Lock &amp; CFG / PWD):</strong> Dynamic lock bytes, authentication start page (<code>AUTH0</code>), access bits, and 32-bit password/PACK fields.</li>
+        </ul>
+      </section>
+
+      <section class="glass-card doc-section">
+        <h2>4. Hardware Boundaries of Apple CoreNFC</h2>
+        <ul>
+          <li><strong>Antenna location:</strong> Top rear edge of iPhone near the rear camera module (hold flat for 1–2 seconds; remove thick metallic cases).</li>
+          <li><strong>Cannot clone encrypted cards:</strong> CoreNFC does not permit MIFARE Classic Crypto1 key cracking, UID cloning, or EMV/Apple Pay secure-element duplication.</li>
+          <li><strong>PBOC &amp; FeliCa inspection:</strong> ISO 7816-4 APDUs allow reading unencrypted transit card metadata and public records inside foreground CoreNFC sessions.</li>
+        </ul>
+        <div class="cta-row" style="justify-content:flex-start;margin-top:18px">
+          <a class="btn btn-primary" href="https://apps.apple.com/app/benchtap-nfc-reader-writer/id6848532486" target="_blank" rel="noopener noreferrer">Try BenchTap NFC Free on iOS</a>
+          <a class="btn btn-secondary" href="./compare.html">Compare iOS NFC Apps</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 BenchTap Studio · Last updated 2026-12-23</span>
+      <div class="footer-links">
+        <a href="./en/">Home</a>
+        <a href="./compare.html">Compare</a>
+        <a href="./support.html">Support</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    var b=document.getElementById('themeToggle');
+    if(!b)return;
+    b.addEventListener('click',function(){
+      var cur=document.documentElement.getAttribute('data-theme');
+      var nxt=cur==='dark'?'light':'dark';
+      document.documentElement.setAttribute('data-theme',nxt);
+      try{localStorage.setItem('bt-theme',nxt);}catch(e){}
+    });
+    try{var s=localStorage.getItem('bt-theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}
+  })();
+  </script>
+</body>
+</html>

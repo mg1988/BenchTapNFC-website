@@ -4,9 +4,12 @@ on:
   push:
     branches: ["main"]
     paths:
-      - "*.html"
+      - "**/*.html"
       - "*.css"
       - "*.js"
+      - "*.txt"
+      - "*.xml"
+      - "*.md"
       - "assets/**"
       - ".nojekyll"
       - ".github/workflows/pages.yml"

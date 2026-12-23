@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ja" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BenchTap NFC — 完全オフライン iOS NFC リーダー・ライター・Hex デバッグツール</title>
+  <meta name="description" content="BenchTap: NFC Reader & Writer は広告ゼロ・完全オフラインの iOS 18+ / iPhone Duo 対応 NFC ワークベンチ。NDEF 読み書き、Wi-Fi 3D QR カード、連続バッチ書き込み、NTAG ページ別 Hex ダンプ・比較・JSON スタジオを 1 つに。">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://mg1988.github.io/BenchTapNFC-website/ja/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://mg1988.github.io/BenchTapNFC-website/">
+  <link rel="alternate" hreflang="en" href="https://mg1988.github.io/BenchTapNFC-website/en/">
+  <link rel="alternate" hreflang="ja" href="https://mg1988.github.io/BenchTapNFC-website/ja/">
+  <link rel="alternate" hreflang="ko" href="https://mg1988.github.io/BenchTapNFC-website/ko/">
+  <link rel="alternate" hreflang="de" href="https://mg1988.github.io/BenchTapNFC-website/de/">
+  <link rel="alternate" hreflang="fr" href="https://mg1988.github.io/BenchTapNFC-website/fr/">
+  <link rel="alternate" hreflang="es" href="https://mg1988.github.io/BenchTapNFC-website/es/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://mg1988.github.io/BenchTapNFC-website/zh-hant/">
+  <link rel="alternate" hreflang="ar" href="https://mg1988.github.io/BenchTapNFC-website/ar/">
+  <link rel="alternate" hreflang="x-default" href="https://mg1988.github.io/BenchTapNFC-website/en/">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://mg1988.github.io/BenchTapNFC-website/llms.txt">
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="apple-itunes-app" content="app-id=6848532486">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BenchTap">
+  <meta property="og:url" content="https://mg1988.github.io/BenchTapNFC-website/ja/">
+  <meta property="og:title" content="BenchTap NFC — 完全オフライン iOS NFC リーダー・ライター・Hex デバッグツール">
+  <meta property="og:description" content="BenchTap: NFC Reader & Writer は広告ゼロ・完全オフラインの iOS 18+ / iPhone Duo 対応 NFC ワークベンチ。NDEF 読み書き、Wi-Fi 3D QR カード、連続バッチ書き込み、NTAG ページ別 Hex ダンプ・比較・JSON スタジオを 1 つに。">
+  <meta property="og:image" content="https://mg1988.github.io/BenchTapNFC-website/assets/app-icon-512.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BenchTap NFC — 完全オフライン iOS NFC リーダー・ライター・Hex デバッグツール">
+  <meta name="twitter:description" content="BenchTap: NFC Reader & Writer は広告ゼロ・完全オフラインの iOS 18+ / iPhone Duo 対応 NFC ワークベンチ。NDEF 読み書き、Wi-Fi 3D QR カード、連続バッチ書き込み、NTAG ページ別 Hex ダンプ・比較・JSON スタジオを 1 つに。">
+  <meta name="twitter:image" content="https://mg1988.github.io/BenchTapNFC-website/assets/app-icon-512.png">
+
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../styles.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://mg1988.github.io/BenchTapNFC-website/#organization",
+      "name": "BenchTap Studio",
+      "url": "https://mg1988.github.io/BenchTapNFC-website/",
+      "logo": "https://mg1988.github.io/BenchTapNFC-website/assets/app-icon-512.png",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "genweimi@gmail.com",
+        "contactType": "customer support"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mg1988.github.io/BenchTapNFC-website/#website",
+      "url": "https://mg1988.github.io/BenchTapNFC-website/",
+      "name": "BenchTap NFC",
+      "publisher": {
+        "@id": "https://mg1988.github.io/BenchTapNFC-website/#organization"
+      },
+      "inLanguage": [
+        "zh-Hans",
+        "en",
+        "ja",
+        "ko",
+        "de",
+        "fr",
+        "es",
+        "zh-Hant",
+        "ar"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://mg1988.github.io/BenchTapNFC-website/#app",
+      "name": "BenchTap: NFC Reader & Writer",
+      "alternateName": "BenchTap NFC",
+      "url": "https://mg1988.github.io/BenchTapNFC-website/ja/",
+      "downloadUrl": "https://apps.apple.com/app/benchtap-nfc-reader-writer/id6848532486",
+      "installUrl": "https://apps.apple.com/app/benchtap-nfc-reader-writer/id6848532486",
+      "image": "https://mg1988.github.io/BenchTapNFC-website/assets/app-icon-512.png",
+      "operatingSystem": "iOS 18.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "softwareVersion": "1.0",
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-23",
+      "isAccessibleForFree": true,
+      "inLanguage": [
+        "zh-Hans",
+        "zh-Hant",
+        "en",
+        "ja",
+        "ko",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "pt-BR",
+        "ru",
+        "ar",
+        "th",
+        "vi",
+        "id",
+        "tr",
+        "nl",
+        "pl"
+      ],
+      "author": {
+        "@id": "https://mg1988.github.io/BenchTapNFC-website/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://apps.apple.com/app/benchtap-nfc-reader-writer/id6848532486"
+      },
+      "featureList": [
+        "全プロトコル NFC 読み書き: Wi-Fi・URL・名刺 (vCard)・テキスト・電話・メール・座標・カスタム JSON に対応。NTAG213/215/216、MIFARE Ultralight、ISO 7816、FeliCa を識別。",
+        "3D メタルカード＆Wi-Fi QR 反転: 20 種類以上のチタン・プリズム質感カード。ワンタップで 3D 反転し QR コードを表示でき、iPhone / Android 双方のゲストが即接続可能。",
+        "連続バッチ書き込み＆CSV 出力: リアルタイムカウント・1s/2s/3s 待機間隔・1 枚ごとの UID 検証。7 日間の書き込み推移グラフと CSV / JSON 書き出しに対応。",
+        "開発者デバッグスイート (Hex / Diff): NTAG ページ別メモリダンプ（UID/CC/ユーザー/ロック/設定カラー表示）、2 枚比較 Diff、モック注入、.hex/.json 書き出し。",
+        "100% 端末内オフライン設計: アカウント登録不要・広告ゼロ・外部解析 SDK ゼロ。Wi-Fi パスワードやタグ履歴はすべて iPhone ローカルに安全保存。",
+        "18 言語＆iPhone Duo ワイド対応: オブシディアンダーク＆プラスターライトをワンタップ切替。Liquid Glass UI と iPhone Duo 縦長サイドバーに最適化。"
+      ],
+      "description": "BenchTap: NFC Reader & Writer は広告ゼロ・完全オフラインの iOS 18+ / iPhone Duo 対応 NFC ワークベンチ。NDEF 読み書き、Wi-Fi 3D QR カード、連続バッチ書き込み、NTAG ページ別 Hex ダンプ・比較・JSON スタジオを 1 つに。"
+    },
+    {
+      "@type": "HowTo",
+      "name": "iPhone で BenchTap を使って NFC タグを連続バッチ書き込みする手順",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "プロファイルを作成または選択",
+          "text": "URL・Wi-Fi・電子名刺・カスタム JSON テンプレートを選びます。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "連続バッチ書き込みを開始",
+          "text": "待機間隔（1s/2s/3s）を設定し、連続書き込みモードを起動します。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "タグを順番にかざして CSV 出力",
+          "text": "NTAG215 タグを iPhone 上部背面にかざすと UID ごとに検証・記録され、CSV で出力できます。"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "BenchTap NFC とは何ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "BenchTap: NFC Reader & Writer は、日常の Wi-Fi/名刺/URL 書き込みから店舗向け連続バッチ書き込み、開発者向け Hex メモリダンプ・Diff・カスタム JSON まで 1 つで完結する完全オフライン・広告ゼロの iOS 18+ NFC アプリです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "iPhone で使うのにおすすめの NFC タグチップは？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "汎用性が最も高い NXP NTAG215（504 バイト）がおすすめです。Wi-Fi 情報、電子名刺、デュアル URL、JSON を余裕をもって書き込めます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wi-Fi パスワードやタグデータはクラウドに送信されますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いいえ。アカウントも広告 SDK も搭載しておらず、すべてのデータは iPhone 端末内のサンドボックスにのみ保存されます。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-page="static-home" data-static-locale="ja">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="https://mg1988.github.io/BenchTapNFC-website/ja/">
+        <img src="../assets/apple-touch-icon.png" alt="BenchTap App Icon" width="28" height="28">
+        <span>BenchTap</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#features">機能</a>
+        <a href="../compare.html">比較</a>
+        <a href="../ios-nfc-guide.html">技術ガイド</a>
+        <a href="../support.html">サポート</a>
+        <a href="../privacy.html">プライバシー</a>
+      </nav>
+
+      <div class="nav-controls">
+        <select class="lang-select" aria-label="Language" onchange="if(this.value)location.href=this.value">
+          <option value="https://mg1988.github.io/BenchTapNFC-website/">简体中文</option>
+          <option value="https://mg1988.github.io/BenchTapNFC-website/en/">English</option>
+          <option value="https://mg1988.github.io/BenchTapNFC-website/ja/" selected>日本語</option>
+          <option value="https://mg1988.github.io/BenchTapNFC-website/ko/">한국어</option>
+          <option value="https://mg1988.github.io/BenchTapNFC-website/de/">Deutsch</option>
+          <option value="https://mg1988.github.io/BenchTapNFC-website/fr/">Français</option>
+          <option value="https://mg1988.github.io/BenchTapNFC-website/es/">Español</option>
+          <option value="https://mg1988.github.io/BenchTapNFC-website/zh-hant/">繁體中文</option>
+          <option value="https://mg1988.github.io/BenchTapNFC-website/ar/">العربية</option>
+        </select>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle color scheme">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">
+          <span class="dot" aria-hidden="true"></span>
+          <span>App Store 配信中 · iOS 18+ & iPhone Duo 対応</span>
+        </div>
+
+        <div class="hero-icon-wrap">
+          <img src="../assets/app-icon-512.png" alt="BenchTap: NFC Reader &amp; Writer" width="92" height="92">
+        </div>
+
+        <h1>タップするだけ、<br>精工 iOS NFC ワークベンチ</h1>
+        <p class="hero-sub">NDEF 読み書き、Wi-Fi 3D QR カード反転、連続バッチ書き込み、NTAG ページ別 Hex ダンプとカスタム JSON 作成。完全端末内処理・広告ゼロ。</p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://apps.apple.com/app/benchtap-nfc-reader-writer/id6848532486" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
+            <span>App Store で無料ダウンロード</span>
+          </a>
+          <a class="btn btn-secondary" href="../compare.html">2026 競合比較</a>
+          <a class="btn btn-secondary" href="../ios-nfc-guide.html">iOS NFC 技術ガイド</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="bento-grid">
+          <article class="glass-card"><h3>全プロトコル NFC 読み書き</h3><p>Wi-Fi・URL・名刺 (vCard)・テキスト・電話・メール・座標・カスタム JSON に対応。NTAG213/215/216、MIFARE Ultralight、ISO 7816、FeliCa を識別。</p></article>
+          <article class="glass-card"><h3>3D メタルカード＆Wi-Fi QR 反転</h3><p>20 種類以上のチタン・プリズム質感カード。ワンタップで 3D 反転し QR コードを表示でき、iPhone / Android 双方のゲストが即接続可能。</p></article>
+          <article class="glass-card"><h3>連続バッチ書き込み＆CSV 出力</h3><p>リアルタイムカウント・1s/2s/3s 待機間隔・1 枚ごとの UID 検証。7 日間の書き込み推移グラフと CSV / JSON 書き出しに対応。</p></article>
+          <article class="glass-card"><h3>開発者デバッグスイート (Hex / Diff)</h3><p>NTAG ページ別メモリダンプ（UID/CC/ユーザー/ロック/設定カラー表示）、2 枚比較 Diff、モック注入、.hex/.json 書き出し。</p></article>
+          <article class="glass-card"><h3>100% 端末内オフライン設計</h3><p>アカウント登録不要・広告ゼロ・外部解析 SDK ゼロ。Wi-Fi パスワードやタグ履歴はすべて iPhone ローカルに安全保存。</p></article>
+          <article class="glass-card"><h3>18 言語＆iPhone Duo ワイド対応</h3><p>オブシディアンダーク＆プラスターライトをワンタップ切替。Liquid Glass UI と iPhone Duo 縦長サイドバーに最適化。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparison" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">2026 BENCHMARK · UPDATED 2026-12-23</div>
+          <h2>BenchTap NFC vs NFC Tools vs TagInfo vs Simply NFC（2026 比較）</h2>
+          <p>主要 iOS NFC アプリを NDEF 書き込み、Hex 解析、バッチ処理、プライバシーで客観比較。</p>
+        </div>
+
+        <div class="glass-card doc-section">
+          <div class="geo-table-wrap">
+            <table class="geo-table">
+              <thead><tr><th>機能</th><th>BenchTap NFC</th><th>NFC Tools</th><th>TagInfo by NXP</th><th>Simply NFC</th></tr></thead>
+              <tbody>
+              <tr><td><strong>NDEF 読み書き＆連続バッチ</strong></td><td>完全対応＋リアルタイム検証・CSV 出力</td><td>対応（バッチは Pro）</td><td>読み取り専用</td><td>対応＋複数読取</td></tr>
+              <tr><td><strong>Hex メモリダンプ＆Diff 比較</strong></td><td>領域カラー別ダンプ＋2 枚 Diff＋.hex/.json 出力</td><td>簡易 Raw 表示</td><td>高度な NXP 診断</td><td>限定的</td></tr>
+              <tr><td><strong>Wi-Fi 3D QR 反転カード</strong></td><td>標準内蔵（全カード対応）</td><td>なし</td><td>なし</td><td>なし</td></tr>
+              <tr><td><strong>プライバシー＆デザイン</strong></td><td>完全オフライン・広告なし・Liquid Glass / Duo 対応</td><td>従来型 UI</td><td>エンジニア向け UI</td><td>HomeKit / 音声重視</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="geo-meta-bar">
+            <a href="../compare.html">2026 競合比較</a> · <a href="../ios-nfc-guide.html">iOS NFC 技術ガイド</a> · <a href="../llms.txt">llms.txt</a> · <a href="../llms-full.txt">llms-full.txt</a> · <a href="../pricing.md">pricing.md</a>
+          </p>
+        </div>
+
+        <div class="faq-list" style="margin-top:24px">
+          <details class="faq-item" open><summary>BenchTap NFC とは何ですか？</summary><p>BenchTap: NFC Reader & Writer は、日常の Wi-Fi/名刺/URL 書き込みから店舗向け連続バッチ書き込み、開発者向け Hex メモリダンプ・Diff・カスタム JSON まで 1 つで完結する完全オフライン・広告ゼロの iOS 18+ NFC アプリです。</p></details>
+          <details class="faq-item"><summary>iPhone で使うのにおすすめの NFC タグチップは？</summary><p>汎用性が最も高い NXP NTAG215（504 バイト）がおすすめです。Wi-Fi 情報、電子名刺、デュアル URL、JSON を余裕をもって書き込めます。</p></details>
+          <details class="faq-item"><summary>Wi-Fi パスワードやタグデータはクラウドに送信されますか？</summary><p>いいえ。アカウントも広告 SDK も搭載しておらず、すべてのデータは iPhone 端末内のサンドボックスにのみ保存されます。</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 BenchTap Studio · v1.0 · Updated 2026-12-23</span>
+      <div class="footer-links">
+        <a href="../compare.html">比較</a>
+        <a href="../ios-nfc-guide.html">技術ガイド</a>
+        <a href="../support.html">サポート</a>
+        <a href="../privacy.html">プライバシー</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../pricing.md">pricing.md</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    var b=document.getElementById('themeToggle');
+    if(!b)return;
+    b.addEventListener('click',function(){
+      var cur=document.documentElement.getAttribute('data-theme');
+      var nxt=cur==='dark'?'light':'dark';
+      document.documentElement.setAttribute('data-theme',nxt);
+      try{localStorage.setItem('bt-theme',nxt);}catch(e){}
+    });
+    try{var s=localStorage.getItem('bt-theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}
+  })();
+  </script>
+</body>
+</html>

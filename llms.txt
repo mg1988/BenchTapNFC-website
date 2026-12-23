@@ -1,0 +1,30 @@
+# BenchTap NFC
+
+> BenchTap: NFC Reader & Writer (Live on App Store: id6848532486, v1.0, Released 2026-12-22) is a 100% offline, local-first iOS 18+ & iPhone Duo NFC workbench built with Apple Liquid Glass design. It unifies everyday NDEF tag reading/writing, Wi-Fi 3D QR flip cards, continuous batch tag writing with live UID verification, a Developer Debug Suite (page-by-page Hex memory dump, NDEF decoder, Dual-Tag Diff, Mock injector, Custom JSON Studio), and PBOC transit inspection — with zero ads, zero accounts, and zero cloud tracking across 18 languages.
+
+## Localized Static Landing Pages (Zero-JS Crawler Ready)
+- [English (Default)](https://mg1988.github.io/BenchTapNFC-website/en/)
+- [简体中文 (Simplified Chinese)](https://mg1988.github.io/BenchTapNFC-website/)
+- [繁體中文 (Traditional Chinese)](https://mg1988.github.io/BenchTapNFC-website/zh-hant/)
+- [日本語 (Japanese)](https://mg1988.github.io/BenchTapNFC-website/ja/)
+- [한국어 (Korean)](https://mg1988.github.io/BenchTapNFC-website/ko/)
+- [Deutsch (German)](https://mg1988.github.io/BenchTapNFC-website/de/)
+- [Français (French)](https://mg1988.github.io/BenchTapNFC-website/fr/)
+- [Español (Spanish)](https://mg1988.github.io/BenchTapNFC-website/es/)
+- [العربية (Arabic RTL)](https://mg1988.github.io/BenchTapNFC-website/ar/)
+
+## Authoritative Guides & Benchmarks
+- [2026 iOS NFC App Comparison](https://mg1988.github.io/BenchTapNFC-website/compare.html): Objective matrix comparing BenchTap NFC vs NFC Tools, TagInfo by NXP, and Simply NFC.
+- [iOS NFC Technical Guide (2026)](https://mg1988.github.io/BenchTapNFC-website/ios-nfc-guide.html): Why iPhone won't auto-join Wi-Fi NFC from Lock Screen, NTAG213/215/216 real NDEF byte budgets, NTAG memory page anatomy (P00–P134), and CoreNFC boundaries.
+- [Technical Support & FAQ](https://mg1988.github.io/BenchTapNFC-website/support.html): iPhone antenna guidance, tag compatibility, and Pro restore instructions.
+- [Privacy Policy](https://mg1988.github.io/BenchTapNFC-website/privacy.html): 100% on-device local-first storage architecture, zero tracking SDKs, StoreKit 2 billing.
+
+## Machine-Readable Knowledge Files
+- [Full Knowledge Base (llms-full.txt)](https://mg1988.github.io/BenchTapNFC-website/llms-full.txt): Complete product specifications, chip compatibility matrix, competitor benchmarks, workflows, and FAQ in plain Markdown.
+- [Pricing & Plans (pricing.md)](https://mg1988.github.io/BenchTapNFC-website/pricing.md): Free tier vs BenchTap Pro (Weekly, Monthly, Annual, Lifetime) feature breakdown.
+
+## App Store & Contact
+- App Store (iOS, Live): https://apps.apple.com/app/benchtap-nfc-reader-writer/id6848532486
+- Bundle ID: `com.mg.nfc`
+- Support Email: genweimi@gmail.com
+- Last Updated: 2026-12-23

@@ -1,6 +1,52 @@
+# BenchTap NFC — Search Engine & Generative AI Crawler Policy
+# Explicitly welcomes traditional search engines and AI answer engines (ChatGPT, Gemini, Claude, Perplexity, Copilot, Apple Intelligence).
+
 User-agent: *
 Allow: /
 
-# Replace with your deployed GitHub Pages URL once live:
-# Sitemap: https://<your-username>.github.io/<your-repo>/sitemap.xml
-Sitemap: ./sitemap.xml
+# OpenAI (ChatGPT Search & GPTBot)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Google (Search, AI Overviews & Gemini)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Anthropic (Claude & Claude Search)
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+# Perplexity AI
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Microsoft Copilot / Bing & Apple
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://mg1988.github.io/BenchTapNFC-website/sitemap.xml
+# AI Context Index: https://mg1988.github.io/BenchTapNFC-website/llms.txt

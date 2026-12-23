@@ -726,3 +726,53 @@ details.faq-item p {
     padding: 38px 0;
   }
 }
+
+/* GEO Comparison Tables & Citation Answer Blocks */
+.geo-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border, rgba(128,128,140,0.22));
+}
+.geo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.55;
+  text-align: left;
+  min-width: 640px;
+}
+.geo-table th,
+.geo-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border, rgba(128,128,140,0.16));
+  vertical-align: top;
+}
+.geo-table thead th {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  background: rgba(128,128,140,0.08);
+}
+.geo-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.geo-table code {
+  font-family: "SF Mono", Menlo, Monaco, monospace;
+  font-size: 12.5px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(128,128,140,0.14);
+}
+.geo-answer-box {
+  margin-top: 22px;
+  padding: 22px 24px;
+  border-radius: 18px;
+  border: 1px solid var(--border, rgba(128,128,140,0.22));
+}
+.geo-meta-bar {
+  margin-top: 12px;
+  font-size: 13px;
+  opacity: 0.72;
+}
