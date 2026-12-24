@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Generate 9 static, crawler-friendly localized GEO landing pages + hreflang sitemap.xml
-for BenchTap: NFC Reader & Writer (https://mg1988.github.io/BenchTapNFC-website/).
+for BenchTap: NFC Reader & Writer (https://benchtap-nfc.pages.dev/).
 """
 import json
 import os
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE = "https://mg1988.github.io/BenchTapNFC-website"
+BASE = "https://benchtap-nfc.pages.dev"
 APP_URL = "https://apps.apple.com/app/benchtap-nfc-reader-writer/id6848532486"
 ICON_URL = f"{BASE}/assets/app-icon-512.png"
 UPDATED = "2026-12-23"
@@ -635,10 +635,10 @@ def write_sitemap():
   </url>""")
 
     extra = [
-        ("compare.html", "0.9", "monthly"),
-        ("ios-nfc-guide.html", "0.9", "monthly"),
-        ("support.html", "0.8", "monthly"),
-        ("privacy.html", "0.6", "yearly"),
+        ("compare", "0.9", "monthly"),
+        ("ios-nfc-guide", "0.9", "monthly"),
+        ("support", "0.8", "monthly"),
+        ("privacy", "0.6", "yearly"),
         ("llms.txt", "0.7", "weekly"),
         ("llms-full.txt", "0.7", "weekly"),
         ("pricing.md", "0.7", "monthly"),

@@ -48,5 +48,5 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://mg1988.github.io/BenchTapNFC-website/sitemap.xml
-# AI Context Index: https://mg1988.github.io/BenchTapNFC-website/llms.txt
+Sitemap: https://benchtap-nfc.pages.dev/sitemap.xml
+# AI Context Index: https://benchtap-nfc.pages.dev/llms.txt

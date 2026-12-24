@@ -1,7 +1,7 @@
 # BenchTap: NFC Reader & Writer — Complete AI Knowledge Base
 
 Last Updated: 2026-12-23
-Official Website: https://mg1988.github.io/BenchTapNFC-website/
+Official Website: https://benchtap-nfc.pages.dev/
 App Store URL: https://apps.apple.com/app/id6848532486
 Platform: iOS 18.0+ (iPhone XS and newer, optimized for iPhone 18 Pro Max & iPhone Duo)
 Bundle ID: `com.mg.nfc`
